@@ -1,0 +1,244 @@
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+/* --- VARIABLES & SETUP --- */
+:root {
+  --bg-dark: #0a0a0a;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+
+  /* The Aesthetic Gradient */
+  --gradient-main: linear-gradient(135deg, #00c6ff, #0072ff);
+  --gradient-text: linear-gradient(90deg, #00c6ff, #9bf8f4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  /* Subtle Grid Background */
+  background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* --- GLOW EFFECTS --- */
+.glow-blob {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 114, 255, 0.15), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(80px);
+  animation: float 10s infinite ease-in-out;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(50px, 50px); }
+}
+
+/* --- NAVIGATION (Glass) --- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 8%;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  transition: 0.4s;
+}
+nav.scrolled {
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 1rem 8%;
+}
+
+.logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a { 
+  text-decoration: none; color: var(--text-secondary); font-size: 0.95rem; transition: 0.3s; 
+}
+.nav-links a:hover { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+/* --- HERO SECTION --- */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 15%;
+  position: relative;
+}
+
+.hero h2 { font-size: 1.2rem; color: var(--text-secondary); font-weight: 400; margin-bottom: 10px; }
+
+.hero h1 { 
+  font-size: 5rem; 
+  line-height: 1; 
+  margin-bottom: 1.5rem; 
+  font-weight: 800;
+  letter-spacing: -2px;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p { font-size: 1.2rem; color: var(--text-secondary); max-width: 500px; line-height: 1.8; }
+
+/* Aesthetic Button */
+.btn {
+  margin-top: 2.5rem;
+  padding: 1rem 2.5rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: white;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: 0.3s;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.5s;
+}
+
+.btn:hover::before { left: 100%; }
+.btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); box-shadow: 0 0 20px rgba(0, 198, 255, 0.4); }
+
+/* --- GENERAL SECTIONS --- */
+section { padding: 8rem 15%; }
+.section-title {
+  font-size: 3rem;
+  margin-bottom: 4rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* --- SKILLS (Glowing Chips) --- */
+.skills-wrapper { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; }
+
+.skill-chip {
+  background: var(--glass);
+  padding: 0.8rem 1.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  font-size: 0.9rem;
+  transition: 0.3s;
+  cursor: default;
+}
+
+.skill-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #00c6ff;
+  box-shadow: 0 0 15px rgba(0, 198, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+/* --- PROJECTS (Glass Cards) --- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.0));
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  transition: 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+.card p { color: var(--text-secondary); line-height: 1.6; margin-bottom: 2rem; font-size: 0.95rem; }
+
+.card-link {
+  color: #00c6ff;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.card-link:hover { gap: 10px; transition: 0.3s; }
+
+/* --- ANIMATIONS --- */
+.hidden { opacity: 0; transform: translateY(40px); transition: 1s ease; }
+.show { opacity: 1; transform: translateY(0); }
+
+/* --- MOBILE --- */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 1001;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: var(--text-primary);
+  transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 0 8%; }
+  section { padding: 6rem 8%; }
+  .hero h1 { font-size: 3.5rem; }
+  
+  .hamburger { display: flex; }
+
+  .nav-links {
+      position: absolute;
+      top: 70px; 
+      right: 0;
+      height: auto;
+      width: 100%;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem 0;
+      transform: translateY(-150%);
+      transition: 0.4s ease-in-out;
+      border-bottom: 1px solid var(--glass-border);
+  }
+
+  .nav-links.active {
+      display: flex; 
+      transform: translateY(0);
+  }
+}
